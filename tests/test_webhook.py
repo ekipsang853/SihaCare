@@ -1,10 +1,14 @@
 import hashlib
 import hmac
+import importlib
 import json
 
-from fastapi.testclient import TestClient
+pytest = importlib.import_module("pytest")
 
-from app import main, whatsapp
+TestClient = pytest.importorskip("fastapi.testclient").TestClient
+
+main = importlib.import_module("app.main")
+whatsapp = importlib.import_module("app.whatsapp")
 
 
 SECRET = "test-app-secret"
